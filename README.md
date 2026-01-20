@@ -1,56 +1,37 @@
-# Neon Newton - Python RAG System
+# Python-RAG-System
 
-> 🤖 **Retrieval-Augmented Generation** - A Python-based document Q&A system using embeddings and vector search.
-
-## 📋 Overview
-
-Neon Newton is a RAG (Retrieval-Augmented Generation) system for document-based Q&A. It processes documents, creates embeddings, and uses semantic search to provide context-aware answers.
+> **Neon Newton** - Retrieval-Augmented Generation system using LangChain, Weaviate, and FastAPI.
 
 ---
 
-## 🛠️ Tech Stack
+**Python-RAG-System** (Neon Newton) is a document Q&A platform that uses vector search to provide context-aware answers. It features a FastAPI backend and uses Weaviate for efficient similarity search.
 
-| Component | Technology |
-|-----------|------------|
-| Framework | Python 3.10+ |
-| Embeddings | OpenAI / Sentence Transformers |
-| Vector DB | ChromaDB / Qdrant |
-| LLM | OpenAI GPT / Ollama |
+## 🛠 Tech Stack
 
----
+- **Framework**     : FastAPI (Python 3.10+)
+- **Orchestration** : LangChain + LangGraph
+- **Vector DB**     : Weaviate
+- **LLM**           : OpenAI / Ollama integration
 
-## 📁 Project Structure
+## 🏗 Architecture
 
-```
-neon-newton/
-├── src/
-│   ├── embeddings.py     # Embedding generation
-│   ├── retriever.py      # Vector search
-│   ├── generator.py      # LLM integration
-│   └── pipeline.py       # Full RAG pipeline
-├── documents/            # Input documents
-├── requirements.txt      # Dependencies
-├── docker-compose.yml    # Container setup
-└── README.md
-```
-
----
+- **Ingestion**  : Document loading (PDF/Text) -> Chunking -> Embedding.
+- **Retrieval**  : Semantic search via Weaviate.
+- **Generation** : LLM response synthesis based on retrieved context.
 
 ## 🚀 Getting Started
 
 ```bash
-# Create virtual environment
+# Setup Env
 python -m venv venv
-source venv/bin/activate  # or `venv\Scripts\activate` on Windows
+source venv/bin/activate
 
-# Install dependencies
+# Install
 pip install -r requirements.txt
 
-# Run with Docker
-docker-compose up -d
+# Run API
+uvicorn src.main:app --reload
 ```
-
----
 
 ## 📄 License
 MIT
